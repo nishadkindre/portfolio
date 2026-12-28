@@ -26,17 +26,17 @@ const About = () => {
                 interact with what you've built.
               </p>
               <p>
-                Fast-forward to today, I've had the privilege of working at a {' '}
+                Fast-forward to today, I'm at {' '}
                 <a
                   href="https://medtigo.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-nb-black underline underline-offset-2 decoration-nb-yellow hover:decoration-2 transition-all"
                 >
-                  US based company
+                  medtigo
                 </a>{' '}
-                since 2024. My focus is building accessible, inclusive products for
-                end users & developers.
+                a US-based healthcare technology company, building digital products that serve a growing community of healthcare professionals.
+                {/* My focus is building accessible, inclusive products for end users & developers. */}
               </p>
               <p className="font-medium text-nb-black">Technologies I work with:</p>
             </div>
