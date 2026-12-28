@@ -68,8 +68,8 @@ export const workExperience = [
       'Built a ledger-based credit management system to track user transactions with full auditability, ensuring accurate balance computation and enabling scalable credit-based workflows, handling $300K+ in credit transactions to date',
       // 'Built an SMS-based communication system using Twilio for consultation workflows, enabling automated notifications and real-time messaging between users and internal teams',
       'Developed multi-currency payment infrastructure using Stripe and Razorpay integrations to process payments across multiple products',
-      'Led modernization initiative migrating legacy codebase to current frameworks, establishing best practices and improving system performance',
-      'Implemented bulk onboarding system to process over 100K users, handle duplicates, ensure data quality, and manage system load to avoid failures',
+      // 'Led modernization initiative migrating legacy codebase to current frameworks, establishing best practices and improving system performance',
+      // 'Implemented bulk onboarding system to process over 100K users, handle duplicates, ensure data quality, and manage system load to avoid failures',
     ]
   },
   {
