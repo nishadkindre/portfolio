@@ -60,9 +60,10 @@ export const workExperience = [
     description: [
       // 'Designed comprehensive database architecture and delivered full-stack features for global healthcare professionals',
       'Automated licensing invoice workflow for US healthcare professionals with QuickBooks integration, processing invoices in real-time, with 5K+ invoices ($2.5M+) and $2M+ payments handled to date with zero manual intervention post invoice creation',
-      "Replaced Clerk Chat's shared client-chat workflow with a job-specific Twilio messaging system featuring dedicated phone numbers, two-way messaging, file sharing, scheduled communications, and sender/read tracking, improving conversation traceability and reducing confusion across teams handling multiple jobs for the same client",
+      "Replaced Clerk Chat's shared client-chat workflow with job-specific Twilio messaging system featuring dedicated phone numbers, two-way messaging, file sharing, scheduled communications, and sender/read tracking, improving conversation traceability and reducing confusion across teams handling multiple jobs for the same client",
       "Built a revenue analytics module for senior management featuring KPI comparisons, financial breakdowns, historical trend analysis and automated data verification",
       'Created automated PDF certificate generation system for course certification, replacing manual Figma workflows and paid third-party services to improve accuracy, speed, and reduce operational costs',
+      "Implemented MFA setup across medtigo platform, adding an extra layer of account security as part of the platform's SOC compliance initiatives",
       // 'Built a hierarchical invoice analytics dashboard (year → month → day) for senior management with calendar and chart views, enabling trend analysis of invoice volume, revenue, and distinct users across time periods',
       'Improved crucial cross-platform LMS API response time by ~80%, replacing N+1 query patterns with batched parallel processing and reducing queries from O(N) to O(1)',
       'Built a ledger-based credit management system to track user transactions with full auditability, ensuring accurate balance computation and enabling scalable credit-based workflows, handling $300K+ in credit transactions to date',
