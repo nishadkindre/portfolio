@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import OtherProjectCard from '../ui/OtherProjectCard';
 import Button from '../ui/Button';
+import Burst from '../common/Burst';
 import useIntersectionObserver from '../../hooks/useIntersectionObserver';
 import { otherProjects } from '../../utils/constants';
 
@@ -10,7 +11,7 @@ const OtherProjects = () => {
   const displayedProjects = showMore ? otherProjects : otherProjects.slice(0, 6);
 
   return (
-    <section ref={ref} className="py-24 px-6 lg:px-20 bg-nb-gray">
+    <section id="other-projects" ref={ref} className="py-24 px-6 lg:px-20 bg-nb-white">
       <div className="max-w-5xl mx-auto">
         {/* Heading */}
         <div className="mb-14">
@@ -19,7 +20,10 @@ const OtherProjects = () => {
               hasIntersected ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
-            Other Noteworthy Projects
+            <span className="relative inline-block mr-5">
+              Other Noteworthy Projects
+              <Burst className="absolute -top-3 -right-5 w-5 h-5" />
+            </span>
           </h2>
           <a
             href="https://github.com/nishadkindre"
@@ -42,7 +46,7 @@ const OtherProjects = () => {
               }`}
               style={{ transitionDelay: `${index * 80}ms` }}
             >
-              <OtherProjectCard project={project} />
+              <OtherProjectCard project={project} index={index} />
             </div>
           ))}
         </div>

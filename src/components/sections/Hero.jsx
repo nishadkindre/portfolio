@@ -13,8 +13,17 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center justify-center px-6 lg:px-20 bg-nb-white relative overflow-x-hidden"
+      className="min-h-[calc(100svh-4rem)] flex items-center justify-center px-6 lg:px-20 pb-40 sm:pb-48 lg:pt-5 lg:pb-[clamp(2rem,calc(100svh_-_35rem),19rem)] bg-nb-white relative overflow-x-hidden"
     >
+      {/* Desk illustration along the bottom: a full-colour strip on small screens, a faded full-width backdrop on large ones */}
+      <img
+        src="/hero-banner.webp"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className="hero-art absolute bottom-0 left-0 w-full h-40 sm:h-48 lg:h-auto lg:max-h-[80%] lg:opacity-[0.16] object-cover object-right-bottom pointer-events-none select-none"
+      />
+
       {/* Diagonal stripe corner accent — desktop only */}
       <div
         className="absolute top-0 right-0 w-72 h-72 pointer-events-none select-none hidden xl:block stripe-bg opacity-20"
@@ -23,8 +32,8 @@ const Hero = () => {
       />
 
       {/* Giant outlined "NK" watermark — desktop only */}
-      <div
-        className="absolute bottom-0 right-0 pointer-events-none select-none hidden lg:block leading-none overflow-hidden"
+      {/* <div
+        className="absolute bottom-[17rem] right-0 pointer-events-none select-none hidden lg:block leading-none overflow-hidden"
         aria-hidden="true"
       >
         <span
@@ -33,27 +42,15 @@ const Hero = () => {
         >
           NK
         </span>
-      </div>
-
-      {/* Floating sticker badges — xl+ only */}
-      {/* <div
-        className="absolute hidden xl:block pointer-events-none select-none"
-        style={{ top: '28%', right: '5.5rem' }}
-        aria-hidden="true"
-      >
-        <div className="-rotate-6 border-2 border-nb-black bg-nb-yellow px-4 py-2 shadow-brutal font-mono text-sm font-bold text-nb-black">
-          🟢 Open to Work
-        </div>
       </div> */}
 
-      {/* <div
-        className="absolute hidden xl:block pointer-events-none select-none"
-        style={{ bottom: '30%', right: '7.5rem' }}
-        aria-hidden="true"
-      >
-        <div className="rotate-3 border-2 border-nb-black bg-nb-white px-4 py-2 shadow-brutal-sm font-mono text-sm font-bold text-nb-black">
-          2+ yrs XP 💻
-        </div>
+      {/* Floating sticker badges — xl+ only */}
+      {/* <div className="absolute hidden xl:block pointer-events-none select-none" style={{ top: '28%', right: '5.5rem' }} aria-hidden="true">
+        <div className="-rotate-6 border-[3px] border-nb-black bg-nb-yellow px-4 py-2 shadow-brutal font-mono text-sm font-bold text-nb-black">🟢 Open to Work</div>
+      </div> */}
+
+      {/* <div className="absolute hidden xl:block pointer-events-none select-none" style={{ bottom: '30%', right: '7.5rem' }} aria-hidden="true">
+        <div className="rotate-3 border-[3px] border-nb-black bg-nb-comic-red px-4 py-2 shadow-brutal font-mono text-sm font-bold text-nb-black">2+ yrs XP 💻</div>
       </div> */}
 
       {/* Main content */}
@@ -65,7 +62,7 @@ const Hero = () => {
         >
           {/* Greeting tag */}
           <div className="inline-flex items-center gap-2 mb-8">
-            <span className="font-mono text-sm font-medium text-nb-muted border border-nb-gray-mid px-3 py-1 bg-nb-gray">
+            <span className="speech-bubble font-mono text-sm font-medium text-nb-black border-[3px] border-nb-black shadow-brutal-sm px-4 py-1.5 bg-white">
               Hi!👋, I'm
             </span>
           </div>

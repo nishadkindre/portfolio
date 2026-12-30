@@ -1,5 +1,6 @@
 import React from 'react';
 import SectionHeading from '../common/SectionHeading';
+import { DeskSpot } from '../common/Illustrations';
 import useIntersectionObserver from '../../hooks/useIntersectionObserver';
 import { skills } from '../../utils/constants';
 
@@ -74,6 +75,7 @@ const About = () => {
               {/* hard offset shadow block */}
               <div className="absolute top-3 left-3 w-64 h-64 border-2 border-nb-black bg-nb-yellow -z-10 transition-all duration-200 group-hover:top-4 group-hover:left-4" />
             </div>
+            {/* <DeskSpot className="mt-10 w-64 h-auto" /> */}
           </div>
         </div>
       </div>

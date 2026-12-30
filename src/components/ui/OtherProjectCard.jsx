@@ -1,12 +1,15 @@
 import { GithubIcon, ExternalLinkIcon } from '../common/Icons';
 
-const OtherProjectCard = ({ project }) => {
+// Folder icon colour rotates from card to card
+const FOLDER_TONES = ['bg-nb-yellow', 'bg-nb-comic-red', 'bg-nb-comic-blue text-nb-white', 'bg-nb-comic-green'];
+
+const OtherProjectCard = ({ project, index = 0 }) => {
   return (
-    <div className="card-brutal h-full flex flex-col p-6 bg-white">
+    <div className="card-brutal card-comic h-full flex flex-col p-6 bg-white">
       {/* Top row */}
       <div className="flex justify-between items-start mb-5">
         {/* Folder icon */}
-        <div className="w-10 h-10 border-2 border-nb-black bg-nb-yellow flex items-center justify-center shrink-0">
+        <div className={`w-10 h-10 border-2 border-nb-black ${FOLDER_TONES[index % FOLDER_TONES.length]} flex items-center justify-center shrink-0`}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
           </svg>

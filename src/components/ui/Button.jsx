@@ -1,6 +1,7 @@
 import React from 'react';
+import { powClick } from '../../utils/pow';
 
-const Button = ({ children, variant = 'primary', size = 'md', href, onClick, disabled = false, className = '', ...props }) => {
+const Button = ({ children, variant = 'primary', size = 'md', href, onClick, disabled = false, pow = false, className = '', ...props }) => {
   const variants = {
     primary: 'btn-brutal',
     outline: 'btn-brutal-outline',
@@ -22,10 +23,18 @@ const Button = ({ children, variant = 'primary', size = 'md', href, onClick, dis
     .filter(Boolean)
     .join(' ');
 
+  const handleClick = pow
+    ? event => {
+        onClick?.(event);
+        powClick(event);
+      }
+    : onClick;
+
   if (href) {
     return (
       <a
         href={href}
+        onClick={handleClick}
         className={classes}
         target={href.startsWith('http') || href.startsWith('mailto') ? '_blank' : '_self'}
         rel={href.startsWith('http') ? 'noopener noreferrer' : ''}
@@ -37,7 +46,7 @@ const Button = ({ children, variant = 'primary', size = 'md', href, onClick, dis
   }
 
   return (
-    <button className={classes} onClick={onClick} disabled={disabled} {...props}>
+    <button className={classes} onClick={handleClick} disabled={disabled} {...props}>
       {children}
     </button>
   );
