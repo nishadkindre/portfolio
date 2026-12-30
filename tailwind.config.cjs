@@ -12,6 +12,8 @@ module.exports = {
           red: '#FF3B3B',        // secondary accent
           blue: '#0052FF',       // tertiary accent
           green: '#00C853',
+          // taken from the banner artwork
+          comic: { red: '#F94A14', blue: '#0567F2', green: '#4AAE08' },
           gray: '#EDEDE5',       // subtle card bg / tag bg
           'gray-mid': '#C8C6BE', // borders for subtle elements
           muted: '#6B6860',      // body text muted

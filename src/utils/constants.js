@@ -13,6 +13,10 @@ export const navLinks = [
     url: '#projects'
   },
   {
+    name: 'Blog',
+    url: '#blog'
+  },
+  {
     name: 'Contact',
     url: '#contact'
   }
@@ -57,6 +61,12 @@ export const workExperience = [
     company: 'medtigo',
     url: 'https://medtigo.com',
     range: 'November 2024 - Present',
+    // headline numbers shown as callouts; keep them in step with the description
+    // highlights: [
+    //   { value: '$2.5M+', label: 'invoiced across 5K+ automated invoices' },
+    //   { value: '~80%', label: 'faster LMS API responses' },
+    //   { value: '$300K+', label: 'in credit transactions handled' }
+    // ],
     description: [
       // 'Designed comprehensive database architecture and delivered full-stack features for global healthcare professionals',
       'Automated licensing invoice workflow for US healthcare professionals with QuickBooks integration, processing invoices in real-time, with 5K+ invoices ($2.5M+) and $2M+ payments handled to date with zero manual intervention post invoice creation',
@@ -78,6 +88,7 @@ export const workExperience = [
     company: 'medtigo',
     url: 'https://medtigo.com',
     range: 'May 2024 - November 2024',
+    // highlights: [{ value: '70%', label: 'smaller application bundle' }],
     description: [
       'Implemented SOC 2 compliance features ensuring enterprise security standards',
       'Led website transformation project, modernizing legacy UI to modern scalable design system',

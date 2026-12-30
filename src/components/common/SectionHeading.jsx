@@ -1,7 +1,15 @@
 import React from 'react';
 import useIntersectionObserver from '../../hooks/useIntersectionObserver';
+import Burst from './Burst';
 
-const SectionHeading = ({ number, title, className = '' }) => {
+const TONES = {
+  yellow: 'bg-nb-yellow',
+  blue: 'bg-nb-comic-blue !text-nb-white',
+  red: 'bg-nb-comic-red',
+  green: 'bg-nb-comic-green'
+};
+
+const SectionHeading = ({ number, title, tone = 'yellow', className = '' }) => {
   const [ref, , hasIntersected] = useIntersectionObserver();
 
   return (
@@ -12,9 +20,12 @@ const SectionHeading = ({ number, title, className = '' }) => {
       } ${className}`}
     >
       {number && (
-        <span className="section-heading-num shrink-0">{number}.</span>
+        <span className={`section-heading-num shrink-0 ${TONES[tone]}`}>{number}.</span>
       )}
-      <span className="section-heading-title shrink-0">{title}</span>
+      <span className="section-heading-title min-w-0 mr-2 sm:mr-4">
+        {title}
+        <Burst className="absolute -top-3 -right-5 w-5 h-5" />
+      </span>
       <span className="section-heading-line" />
     </div>
   );

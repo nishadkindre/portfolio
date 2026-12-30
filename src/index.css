@@ -84,23 +84,170 @@
            transition-all duration-200 ease-in-out;
   }
 
+  /* Comic panel: add to a card for a thicker ink line and a slight tilt on hover */
+  .card-comic {
+    @apply border-[3px] hover:-rotate-1 motion-reduce:hover:rotate-0;
+  }
+
+  /* ── SPEECH BUBBLES ──────────────────────── */
+  .speech-bubble {
+    @apply relative rounded-2xl;
+  }
+
+  /* tail for outlined bubbles: a rotated square that takes the bubble's own fill */
+  .speech-bubble::after,
+  .prose-brutal blockquote::after {
+    content: '';
+    position: absolute;
+    left: 1.5rem;
+    bottom: -10px;
+    width: 16px;
+    height: 16px;
+    background: inherit;
+    border-right: 3px solid #0D0D0D;
+    border-bottom: 3px solid #0D0D0D;
+    transform: rotate(45deg);
+  }
+
+  /* the large article callout gets a larger tail */
+  .prose-brutal blockquote::after {
+    left: 2.5rem;
+    bottom: -14px;
+    width: 24px;
+    height: 24px;
+  }
+
+  /* tail for solid bubbles: a triangle hanging below the bubble */
+  .speech-bubble.speech-bubble-solid::after {
+    top: 100%;
+    bottom: auto;
+    left: 2rem;
+    width: 18px;
+    height: 14px;
+    border: 0;
+    transform: none;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+
+  /* ── "POW!" CLICK BURST (utils/pow.js) ───── */
+  .pow-burst {
+    @apply fixed z-[60] w-[120px] h-[120px] pointer-events-none select-none;
+    animation: pow 0.6s ease-out forwards;
+  }
+
+  .pow-burst svg {
+    @apply w-full h-full;
+  }
+
+  .pow-burst span {
+    @apply absolute inset-0 flex items-center justify-center font-display font-black italic text-2xl text-nb-black;
+  }
+
+  @keyframes pow {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-25deg); }
+    25%  { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(6deg); }
+    70%  { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1) rotate(0deg); }
+  }
+
   /* ── TAGS/CHIPS ──────────────────────────── */
   .tag-brutal {
     @apply font-mono text-xs border border-nb-black bg-nb-gray
            px-2 py-0.5 text-nb-black font-medium;
   }
 
+  /* ── ARTICLE BODY (blog posts) ───────────── */
+  .prose-brutal {
+    @apply text-lg leading-relaxed text-nb-black/80 break-words;
+  }
+
+  .prose-brutal > * + * {
+    @apply mt-6;
+  }
+
+  .prose-brutal h2 {
+    @apply text-2xl md:text-3xl text-nb-black mt-12;
+  }
+
+  .prose-brutal h3 {
+    @apply text-xl text-nb-black mt-10;
+  }
+
+  .prose-brutal strong {
+    @apply font-bold text-nb-black;
+    background: linear-gradient(transparent 62%, #FFE500 62%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .prose-brutal a {
+    @apply font-semibold text-nb-black underline underline-offset-2 decoration-nb-yellow decoration-2 hover:bg-nb-yellow transition-colors;
+  }
+
+  .prose-brutal blockquote {
+    @apply relative rounded-3xl border-[3px] border-nb-black bg-nb-yellow shadow-brutal text-nb-black text-xl font-medium p-6 mt-8 mb-10;
+  }
+
+  .prose-brutal blockquote > * + * {
+    @apply mt-4;
+  }
+
+  .prose-brutal ul {
+    @apply list-[square] pl-6 marker:text-nb-black;
+  }
+
+  .prose-brutal ol {
+    @apply list-decimal pl-6 marker:font-mono marker:text-nb-black;
+  }
+
+  .prose-brutal li + li {
+    @apply mt-2;
+  }
+
+  .prose-brutal code {
+    @apply font-mono text-[0.85em] border border-nb-gray-mid bg-nb-gray text-nb-black px-1.5 py-0.5;
+  }
+
+  .prose-brutal pre {
+    @apply border-2 border-nb-black bg-nb-black text-nb-white text-sm shadow-brutal p-5 overflow-x-auto;
+  }
+
+  .prose-brutal pre code {
+    @apply border-0 bg-transparent text-inherit text-[1em] p-0;
+  }
+
+  .prose-brutal img {
+    @apply w-full border-2 border-nb-black;
+  }
+
+  .prose-brutal hr {
+    @apply border-t-2 border-nb-black my-10;
+  }
+
+  .prose-brutal table {
+    @apply block overflow-x-auto text-base;
+  }
+
+  .prose-brutal th,
+  .prose-brutal td {
+    @apply border-2 border-nb-black px-3 py-2 text-left;
+  }
+
+  .prose-brutal th {
+    @apply bg-nb-gray text-nb-black font-bold;
+  }
+
   /* ── SECTION HEADING ─────────────────────── */
   .section-heading {
-    @apply flex items-center gap-4 mb-14;
+    @apply flex items-center gap-3 sm:gap-4 mb-14;
   }
 
   .section-heading-num {
-    @apply font-mono text-sm font-medium text-nb-muted;
+    @apply font-mono text-sm font-bold text-nb-black border-[3px] border-nb-black shadow-brutal-sm px-2 py-1 -rotate-6;
   }
 
   .section-heading-title {
-    @apply font-display font-bold text-nb-black text-2xl md:text-3xl;
+    @apply relative font-display font-bold text-nb-black text-2xl md:text-3xl;
   }
 
   .section-heading-line {
@@ -170,6 +317,25 @@
     #FFE500 0px, #FFE500 8px,
     transparent 8px, transparent 18px
   );
+}
+
+/* ── HALFTONE ────────────────────────────── */
+/* Faint print-style dots; sits on top of the section's background colour */
+.halftone {
+  background-image: radial-gradient(rgba(13, 13, 13, 0.12) 1.3px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+/* ── HERO ILLUSTRATION ───────────────────── */
+/* Fades the top of the artwork into the page; large screens fade it over a longer distance */
+.hero-art {
+  mask-image: linear-gradient(to bottom, transparent, #000 30%);
+}
+
+@media (min-width: 1024px) {
+  .hero-art {
+    mask-image: linear-gradient(to bottom, transparent 30%, #000 65%);
+  }
 }
 
 /* ── OUTLINED TEXT UTILITIES ─────────────── */

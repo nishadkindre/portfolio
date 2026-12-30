@@ -5,10 +5,10 @@ const FeaturedProjectCard = ({ project, flip = false }) => {
     <div
       className={`flex flex-col ${
         flip ? 'md:flex-row-reverse' : 'md:flex-row'
-      } border-2 border-nb-black shadow-brutal-lg bg-white group hover:-translate-y-1 hover:shadow-brutal-xl transition-all duration-200`}
+      } border-[3px] border-nb-black shadow-brutal-lg bg-white group hover:-translate-y-1 hover:-rotate-[0.5deg] motion-reduce:hover:rotate-0 hover:shadow-brutal-xl transition-all duration-200`}
     >
       {/* Image — 60% width */}
-      <div className="md:w-[60%] overflow-hidden border-b-2 md:border-b-0 border-nb-black" style={{ borderRight: flip ? 'none' : '2px solid #0D0D0D', borderLeft: flip ? '2px solid #0D0D0D' : 'none' }}>
+      <div className={`md:w-[60%] overflow-hidden border-b-[3px] md:border-b-0 border-nb-black ${flip ? 'md:border-l-[3px]' : 'md:border-r-[3px]'}`}>
         <img
           src={project.image}
           alt={project.title}

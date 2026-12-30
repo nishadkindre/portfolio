@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { navLinks } from '../../utils/constants';
 import { scrollToElement } from '../../utils/helpers';
 import useScrollspy from '../../hooks/useScrollspy';
@@ -7,7 +8,17 @@ import Button from '../ui/Button';
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const activeSection = useScrollspy(['hero', 'about', 'experience', 'projects', 'contact']);
+  const spiedSection = useScrollspy(['hero', 'about', 'experience', 'projects', 'blog', 'other-projects', 'contact']);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const isHome = pathname === '/';
+
+  // "Other projects" sits below the blog but still belongs to the Work tab
+  let activeSection = spiedSection === 'other-projects' ? 'projects' : spiedSection;
+  if (pathname.startsWith('/blog/')) activeSection = 'blog';
+
+  // Section links scroll in place on the home page, and route there first from any other page
+  const sectionHref = url => (isHome ? url : `/${url}`);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 0);
@@ -16,7 +27,8 @@ const Header = () => {
   }, []);
 
   const handleNavClick = url => {
-    scrollToElement(url.replace('#', ''));
+    if (isHome) scrollToElement(url.replace('#', ''));
+    else navigate(`/${url}`);
     setIsMenuOpen(false);
   };
 
@@ -29,19 +41,19 @@ const Header = () => {
       <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         {/* Logo */}
         <a
-          href="#hero"
-          onClick={e => { e.preventDefault(); scrollToElement('hero'); }}
+          href={sectionHref('#hero')}
+          onClick={e => { e.preventDefault(); handleNavClick('#hero'); }}
           className="font-mono text-xl font-bold text-nb-black hover:text-nb-black transition-colors duration-150 group"
         >
           <span className="bg-nb-yellow px-1 group-hover:bg-nb-yellow-hover transition-colors duration-150">&lt;NK /&gt;</span>
         </a>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-5 lg:gap-8">
           {navLinks.map((link, index) => (
             <a
               key={link.name}
-              href={link.url}
+              href={sectionHref(link.url)}
               onClick={e => { e.preventDefault(); handleNavClick(link.url); }}
               className={`nav-link ${activeSection === link.url.replace('#', '') ? 'active' : ''}`}
             >
@@ -49,7 +61,7 @@ const Header = () => {
               {link.name}
             </a>
           ))}
-          <Button href="/Nishad_Kindre_Developer_Resume_2026.pdf" variant="primary" size="sm" className="ml-2">
+          <Button href="/Nishad_Kindre_Developer_Resume_2026.pdf" variant="primary" size="sm" className="ml-2" pow>
             Resume
           </Button>
         </div>
@@ -85,7 +97,7 @@ const Header = () => {
           {navLinks.map((link, index) => (
             <a
               key={link.name}
-              href={link.url}
+              href={sectionHref(link.url)}
               onClick={e => { e.preventDefault(); handleNavClick(link.url); }}
               className="nav-link font-mono text-lg font-medium"
             >
@@ -93,7 +105,7 @@ const Header = () => {
               {link.name}
             </a>
           ))}
-          <Button href="/Nishad_Kindre_Developer_Resume_2026.pdf" variant="primary" className="mt-4">
+          <Button href="/Nishad_Kindre_Developer_Resume_2026.pdf" variant="primary" className="mt-4" pow>
             Resume
           </Button>
         </div>
