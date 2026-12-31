@@ -2,7 +2,7 @@
 
 A modern, responsive portfolio website built with React and Tailwind CSS, inspired by [Brittany Chiang's portfolio](https://v4.brittanychiang.com/).
 
-![Official Site](https://github.com/user-attachments/assets/b4e2c1d4-b3a7-4957-8d02-1920dc02b170)
+![Official Site](https://github.com/user-attachments/assets/24b1469d-f80f-44ff-a032-215455ba0158)
 
 <!-- ![Official Site](https://github.com/user-attachments/assets/934679a4-d4f9-4365-8af9-ac31506264bc) -->
 
