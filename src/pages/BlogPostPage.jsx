@@ -1,19 +1,20 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
-import { Link, useNavigationType, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
 import ComicNotFound from '../components/common/ComicNotFound';
 import { formatPostDate, getBlogPost, loadBlogBody } from '../utils/blogs';
 import { personalInfo } from '../utils/constants';
+import useScrollTopOnArrival from '../hooks/useScrollTopOnArrival';
 
 const BackLink = () => (
-  <Link to="/#blog" className="inline-flex items-center gap-2 font-mono text-xs text-nb-muted hover:text-nb-black transition-colors duration-150">
+  <Link to="/blog" className="inline-flex items-center gap-2 font-mono text-xs text-nb-muted hover:text-nb-black transition-colors duration-150">
     ← Back to all posts
   </Link>
 );
 
 const PostNotFound = () => (
   <ComicNotFound title="Post not found" message="This article doesn't exist or has moved.">
-    <Link to="/#blog" className="btn-brutal">
+    <Link to="/blog" className="btn-brutal">
       Back to all posts
     </Link>
   </ComicNotFound>
@@ -80,13 +81,9 @@ const BlogPost = ({ post }) => {
 
 const BlogPostPage = () => {
   const { slug } = useParams();
-  const navigationType = useNavigationType();
   const post = getBlogPost(slug);
 
-  // Start at the top when arriving from a link; leave the position alone on back/forward
-  useLayoutEffect(() => {
-    if (navigationType !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [slug, navigationType]);
+  useScrollTopOnArrival(slug);
 
   return <Layout>{post ? <BlogPost key={post.slug} post={post} /> : <PostNotFound />}</Layout>;
 };

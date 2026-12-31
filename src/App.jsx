@@ -10,6 +10,7 @@ import OtherProjects from './components/sections/OtherProjects';
 import Blog from './components/sections/Blog';
 import Contact from './components/sections/Contact';
 import MedtigoTasksPage from './pages/MedtigoTasksPage';
+import BlogIndexPage from './pages/BlogIndexPage';
 import BlogPostPage from './pages/BlogPostPage';
 import NotFoundPage from './pages/NotFoundPage';
 import useHashScroll from './hooks/useHashScroll';
@@ -37,6 +38,7 @@ function App() {
       <Routes>
         <Route path="/" element={<PortfolioPage />} />
         <Route path="/medtigo/tasks" element={<MedtigoTasksPage />} />
+        <Route path="/blog" element={<BlogIndexPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

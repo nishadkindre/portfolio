@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import SectionHeading from '../common/SectionHeading';
 import SlantDivider from '../common/SlantDivider';
 import BlogCard from '../ui/BlogCard';
@@ -23,6 +24,12 @@ const Blog = () => {
               <BlogCard key={post.slug} post={post} />
             ))}
           </Carousel>
+
+          <div className="mt-6 text-center">
+            <Link to="/blog" className="btn-brutal">
+              View all posts →
+            </Link>
+          </div>
         </div>
       </div>
     </section>

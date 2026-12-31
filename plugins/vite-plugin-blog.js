@@ -3,7 +3,7 @@
 //   import meta from './post.md?meta';  → frontmatter + reading time (used by the cards)
 //   import html from './post.md?body';  → the article rendered to HTML (loaded on demand)
 //
-// At build time it also writes dist/blog/<slug>/index.html with that post's own meta tags
+// At build time it also writes dist/blog/index.html and dist/blog/<slug>/index.html with their own meta tags
 // (link previews on LinkedIn, X etc. don't run JavaScript) and adds the post to sitemap.xml.
 // Files starting with "_" are ignored.
 
@@ -81,21 +81,18 @@ const setMeta = (html, key, value) => {
   return html.replace(pattern, (_, start, end) => `${start}${escapeHtml(value)}${end}`);
 };
 
-const renderPostPage = (indexHtml, post, siteUrl) => {
-  const url = `${siteUrl}/blog/${post.slug}`;
-  const image = `${siteUrl}${post.banner}`;
-  const pageTitle = `${post.title} — Nishad Kindre`;
-
+// index.html with another page's title, description and preview image
+const renderPage = (indexHtml, { url, type, title, pageTitle, description, image }) => {
   const tags = {
-    description: post.description,
-    'og:type': 'article',
+    description,
+    'og:type': type,
     'og:url': url,
-    'og:title': post.title,
-    'og:description': post.description,
+    'og:title': title,
+    'og:description': description,
     'og:image': image,
     'twitter:url': url,
-    'twitter:title': post.title,
-    'twitter:description': post.description,
+    'twitter:title': title,
+    'twitter:description': description,
     'twitter:image': image
   };
 
@@ -104,7 +101,7 @@ const renderPostPage = (indexHtml, post, siteUrl) => {
   return html.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(pageTitle)}</title>`).replace(/(<link rel="canonical" href=")[^"]*(")/, (_, start, end) => `${start}${url}${end}`);
 };
 
-export default function blog({ siteUrl, contentDir = 'src/content/blogs' }) {
+export default function blog({ siteUrl, listPage, contentDir = 'src/content/blogs' }) {
   let postsDir;
   let publicDir;
   let outDir;
@@ -148,16 +145,35 @@ export default function blog({ siteUrl, contentDir = 'src/content/blogs' }) {
         const index = bundle['index.html'];
         if (!index) return;
 
+        const emitPage = (fileName, page) => this.emitFile({ type: 'asset', fileName, source: renderPage(String(index.source), page) });
+
+        if (listPage) {
+          if (!fs.existsSync(path.join(publicDir, listPage.image))) this.error(`[blog] preview image not found: public${listPage.image}`);
+          emitPage('blog/index.html', { ...listPage, type: 'website', url: `${siteUrl}/blog`, image: `${siteUrl}${listPage.image}` });
+        }
+
         for (const post of readPosts()) {
-          this.emitFile({ type: 'asset', fileName: `blog/${post.slug}/index.html`, source: renderPostPage(String(index.source), post, siteUrl) });
+          emitPage(`blog/${post.slug}/index.html`, {
+            url: `${siteUrl}/blog/${post.slug}`,
+            type: 'article',
+            title: post.title,
+            pageTitle: `${post.title} — Nishad Kindre`,
+            description: post.description,
+            image: `${siteUrl}${post.banner}`
+          });
         }
       },
       closeBundle() {
         const sitemap = path.join(outDir, 'sitemap.xml');
         if (!fs.existsSync(sitemap)) return;
 
-        const entries = readPosts()
-          .map(post => `    <url>\n        <loc>${siteUrl}/blog/${post.slug}</loc>\n        <lastmod>${post.date}</lastmod>\n    </url>\n`)
+        const posts = readPosts();
+        const pages = posts.map(post => ({ path: `/blog/${post.slug}`, date: post.date }));
+        // the list page changes whenever the newest post does
+        if (listPage && posts.length) pages.unshift({ path: '/blog', date: posts.map(post => post.date).sort().at(-1) });
+
+        const entries = pages
+          .map(page => `    <url>\n        <loc>${siteUrl}${page.path}</loc>\n        <lastmod>${page.date}</lastmod>\n    </url>\n`)
           .join('');
 
         fs.writeFileSync(
