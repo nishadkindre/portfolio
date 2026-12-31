@@ -20,7 +20,7 @@ const FeaturedProjectCard = ({ project, flip = false }) => {
       <div className={`md:w-[40%] p-8 md:p-10 flex flex-col justify-between`}>
         <div>
           <p className="font-mono text-xs font-medium text-nb-muted uppercase tracking-widest mb-3">
-            Featured Project
+            Featured
           </p>
           <h3 className="font-display font-black text-nb-black text-2xl md:text-3xl mb-4">
             {project.title}

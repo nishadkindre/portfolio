@@ -13,15 +13,15 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="min-h-[calc(100svh-4rem)] flex items-center justify-center px-6 lg:px-20 pb-40 sm:pb-48 lg:pt-5 lg:pb-[clamp(2rem,calc(100svh_-_35rem),19rem)] bg-nb-white relative overflow-x-hidden"
+      className="min-h-[calc(100svh-4rem)] flex items-center justify-center px-6 lg:px-20 pb-28 sm:pb-36 lg:pt-5 lg:pb-[clamp(2rem,calc(100svh_-_35rem),19rem)] bg-nb-white relative overflow-x-hidden"
     >
-      {/* Desk illustration along the bottom: a full-colour strip on small screens, a faded full-width backdrop on large ones */}
+      {/* Desk illustration: a faded backdrop rising from the bottom; small screens crop to the phone, mug and books */}
       <img
         src="/hero-banner.webp"
         alt=""
         aria-hidden="true"
         fetchPriority="high"
-        className="hero-art absolute bottom-0 left-0 w-full h-40 sm:h-48 lg:h-auto lg:max-h-[80%] lg:opacity-[0.16] object-cover object-right-bottom pointer-events-none select-none"
+        className="hero-art absolute bottom-0 left-0 w-full h-[55%] lg:h-auto lg:max-h-[80%] opacity-[0.16] object-cover object-[75%_bottom] lg:object-right-bottom pointer-events-none select-none"
       />
 
       {/* Diagonal stripe corner accent — desktop only */}
@@ -86,9 +86,10 @@ const Hero = () => {
 
           {/* Description */}
           <p className="font-sans text-nb-muted text-lg leading-relaxed mb-12 max-w-2xl border-l-4 border-nb-black pl-5">
-            Full-stack developer specializing in building exceptional digital experiences.
+            {/* Full-stack developer specializing in building exceptional digital experiences.
             Currently crafting accessible, human-centered products with React, Node.js, and
-            cloud services.
+            cloud services. */}
+            Building digital products. Solving complex problems. Engineering for scale
           </p>
 
           {/* CTA Buttons */}
@@ -96,7 +97,7 @@ const Hero = () => {
             <Button onClick={() => scrollToElement('projects')} size="lg">
               Check out my work ↓
             </Button>
-            <Button href="mailto:nishadkindre@gmail.com" variant="outline" size="lg">
+            <Button href="mailto:nishadkindre@gmail.com" variant="outline" size="lg" className="bg-nb-white lg:bg-transparent">
               Get In Touch
             </Button>
           </div>

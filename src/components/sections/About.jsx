@@ -21,13 +21,14 @@ const About = () => {
               }`}
             >
               <p>
-                Hello! I'm Nishad Kindre, and I enjoy creating things that live on the internet.
+                {/* Hello! I'm Nishad Kindre, and I enjoy creating things that live on the internet.
                 I started my development journey in 2023 and haven't looked back since.
                 There's something addictive about solving problems with code and seeing users
-                interact with what you've built.
+                interact with what you've built. */}
+                I started building for the web in 2023. What keeps me at it is the moment someone uses a thing I made and their work gets easier.
               </p>
               <p>
-                Fast-forward to today, I'm at {' '}
+                Currently, I'm at {' '}
                 <a
                   href="https://medtigo.com"
                   target="_blank"
@@ -39,7 +40,10 @@ const About = () => {
                 a US-based healthcare technology company, building digital products that serve a growing community of healthcare professionals.
                 {/* My focus is building accessible, inclusive products for end users & developers. */}
               </p>
-              <p className="font-medium text-nb-black">Technologies I work with:</p>
+              <p>
+                When I'm not shipping code, I write about work-life, health, money and the assumptions we rarely check.
+              </p>
+              <p className="font-medium text-nb-black">The tech behind the work:</p>
             </div>
 
             {/* Skills */}

@@ -26,14 +26,13 @@ const Contact = () => {
 
             <h2 className="font-display font-black text-nb-black text-clamp-3xl md:text-clamp-4xl mb-6 leading-tight">
               <span className="relative inline-block">
-                Get In Touch
+                Let's Talk
                 <Burst className="absolute -top-3 -right-6 w-6 h-6" />
               </span>
             </h2>
 
             <p className="text-nb-black/80 text-lg leading-relaxed mb-10 max-w-xl mx-auto">
-              My inbox is always open. Whether you have a question, an opportunity, or just want
-              to say hi — I'll definitely get back to you!
+              Building something cool? Hiring someone who writes code? Or a counterargument to one of my blogs? Let's catch up
             </p>
 
             <Button

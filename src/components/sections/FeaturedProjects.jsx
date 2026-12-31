@@ -10,7 +10,7 @@ const FeaturedProjects = () => {
   return (
     <section id="projects" ref={ref} className="py-24 px-6 lg:px-20 bg-nb-white">
       <div className="max-w-5xl mx-auto">
-        <SectionHeading number="03" title="Some Things I've Built" tone="red" />
+        <SectionHeading number="03" title="Selected Work" tone="red" />
 
         <div className="space-y-10">
           {featuredProjects.map((project, index) => (

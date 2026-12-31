@@ -21,7 +21,7 @@ const OtherProjects = () => {
             }`}
           >
             <span className="relative inline-block mr-5">
-              Other Noteworthy Projects
+              More Projects
               <Burst className="absolute -top-3 -right-5 w-5 h-5" />
             </span>
           </h2>
@@ -33,7 +33,7 @@ const OtherProjects = () => {
               hasIntersected ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            view the archive ↗
+            See all on GitHub ↗
           </a>
         </div>
 

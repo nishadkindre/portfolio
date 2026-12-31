@@ -15,7 +15,7 @@ const Experience = () => {
       <SlantDivider position="top" />
       <SlantDivider position="bottom" />
       <div className="max-w-5xl mx-auto">
-        <SectionHeading number="02" title="Where I've Worked" tone="blue" />
+        <SectionHeading number="02" title="Experience, So Far" tone="blue" />
 
         <div
           className={`transition-all duration-700 ${
@@ -84,7 +84,8 @@ const Experience = () => {
                 Task Archive ↗
               </a>
               <span className="font-mono text-xs text-nb-black bg-nb-white border-2 border-nb-black px-3 py-1">
-                Full log of features &amp; improvements shipped at medtigo
+                {/* Full log of features &amp; improvements shipped at medtigo */}
+                Everything I've shipped at medtigo
               </span>
             </div>
           )}
