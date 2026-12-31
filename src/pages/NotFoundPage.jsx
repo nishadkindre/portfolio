@@ -11,7 +11,7 @@ const NotFoundPage = () => {
         <Link to="/" className="btn-brutal">
           Back home
         </Link>
-        <Link to="/#blog" className="btn-brutal-outline bg-white">
+        <Link to="/blog" className="btn-brutal-outline bg-white">
           Read the blog
         </Link>
       </ComicNotFound>

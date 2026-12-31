@@ -12,13 +12,18 @@ const Header = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const isHome = pathname === '/';
+  const isBlog = /^\/blog(\/|$)/.test(pathname);
 
   // "Other projects" sits below the blog but still belongs to the Work tab
   let activeSection = spiedSection === 'other-projects' ? 'projects' : spiedSection;
-  if (pathname.startsWith('/blog/')) activeSection = 'blog';
+  if (isBlog) activeSection = 'blog';
 
-  // Section links scroll in place on the home page, and route there first from any other page
-  const sectionHref = url => (isHome ? url : `/${url}`);
+  // Section links scroll in place on the home page, and route there first from any other page.
+  // On the blog's own pages the Blog tab means the blog page, not the section on the home page.
+  const sectionHref = url => {
+    if (isHome) return url;
+    return isBlog && url === '#blog' ? '/blog' : `/${url}`;
+  };
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 0);
@@ -28,7 +33,8 @@ const Header = () => {
 
   const handleNavClick = url => {
     if (isHome) scrollToElement(url.replace('#', ''));
-    else navigate(`/${url}`);
+    else if (pathname === '/blog' && url === '#blog') window.scrollTo({ top: 0, behavior: 'smooth' });
+    else navigate(sectionHref(url));
     setIsMenuOpen(false);
   };
 

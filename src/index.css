@@ -225,12 +225,21 @@
   }
 
   .prose-brutal table {
-    @apply block overflow-x-auto text-base;
+    @apply block overflow-x-auto text-sm sm:text-base;
   }
 
   .prose-brutal th,
   .prose-brutal td {
-    @apply border-2 border-nb-black px-3 py-2 text-left;
+    @apply border-2 border-nb-black px-2 sm:px-3 py-2 text-left;
+  }
+
+  /* keep the column alignment written in the Markdown (|---:|) */
+  .prose-brutal [align="right"] {
+    @apply text-right;
+  }
+
+  .prose-brutal [align="center"] {
+    @apply text-center;
   }
 
   .prose-brutal th {
@@ -327,15 +336,9 @@
 }
 
 /* ── HERO ILLUSTRATION ───────────────────── */
-/* Fades the top of the artwork into the page; large screens fade it over a longer distance */
+/* Fades the top of the artwork into the page */
 .hero-art {
-  mask-image: linear-gradient(to bottom, transparent, #000 30%);
-}
-
-@media (min-width: 1024px) {
-  .hero-art {
-    mask-image: linear-gradient(to bottom, transparent 30%, #000 65%);
-  }
+  mask-image: linear-gradient(to bottom, transparent 30%, #000 65%);
 }
 
 /* ── OUTLINED TEXT UTILITIES ─────────────── */
