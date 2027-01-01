@@ -14,12 +14,14 @@ import BlogIndexPage from './pages/BlogIndexPage';
 import BlogPostPage from './pages/BlogPostPage';
 import NotFoundPage from './pages/NotFoundPage';
 import useHashScroll from './hooks/useHashScroll';
+import { Analytics } from "@vercel/analytics/react"
 
 function PortfolioPage() {
   useHashScroll();
 
   return (
     <Layout>
+      <Analytics/>
       <Hero />
       {/* <MarqueeTicker /> */}
       <About />
