@@ -29,10 +29,10 @@ const BlogIndexPage = () => {
 
   return (
     <Layout>
-      {/* Hero, with the same desk artwork as the home page */}
+      {/* Hero, with the blog's own reading-desk artwork faded like the home page */}
       <section className="relative overflow-hidden bg-nb-white px-6 lg:px-20 pt-10 md:pt-12 pb-20 sm:pb-28 lg:pb-20">
         <img
-          src="/hero-banner.webp"
+          src="/blog-hero-banner.webp"
           alt=""
           aria-hidden="true"
           fetchPriority="high"
@@ -103,7 +103,7 @@ const BlogIndexPage = () => {
 
           <div className="flex flex-col md:flex-row items-center gap-8 md:gap-10 text-center md:text-left">
             <img
-              src="/nishad.png"
+              src="/nishad-v2.png"
               alt={personalInfo.name}
               loading="lazy"
               className="w-40 h-40 shrink-0 object-cover border-[3px] border-nb-black shadow-brutal bg-nb-gray -rotate-3"
