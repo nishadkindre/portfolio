@@ -9,6 +9,10 @@
 #
 # The card, the post page, the sitemap entry and the link preview are generated for you.
 # Posts are ordered by date, newest first.
+#
+# To put an interactive piece inside a post, add this on its own line with a blank line either side:
+#    <div data-widget="bill-calculator"></div>
+# The available names are listed in src/components/blog/widgets.js.
 
 title: 'Your Post Title'
 # subtitle: Optional line shown under the title on the post page.

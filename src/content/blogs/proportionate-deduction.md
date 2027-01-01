@@ -76,6 +76,8 @@ But the financial implication is what matters.
 
 A decision that you thought would affect only your accommodation could potentially affect the settlement of your entire hospital bill.
 
+<div data-widget="bill-calculator"></div>
+
 ## The irony of having insurance but still being underprepared
 
 What's particularly interesting is that the person in this situation hasn't necessarily made a bad financial decision.
