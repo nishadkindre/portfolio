@@ -21,7 +21,6 @@ function PortfolioPage() {
 
   return (
     <Layout>
-      <Analytics/>
       <Hero />
       {/* <MarqueeTicker /> */}
       <About />
@@ -37,6 +36,7 @@ function PortfolioPage() {
 function App() {
   return (
     <BrowserRouter>
+      <Analytics />
       <Routes>
         <Route path="/" element={<PortfolioPage />} />
         <Route path="/medtigo/tasks" element={<MedtigoTasksPage />} />
