@@ -1,5 +1,7 @@
 import React from 'react';
 import SectionHeading from '../common/SectionHeading';
+import Marker from '../common/Marker';
+import IdCard from '../common/IdCard';
 import { DeskSpot } from '../common/Illustrations';
 import useIntersectionObserver from '../../hooks/useIntersectionObserver';
 import { skills } from '../../utils/constants';
@@ -25,7 +27,7 @@ const About = () => {
                 I started my development journey in 2023 and haven't looked back since.
                 There's something addictive about solving problems with code and seeing users
                 interact with what you've built. */}
-                I started building for the web in 2023. What keeps me at it is the moment someone uses a thing I made and their work gets easier.
+                I started building for the web in 2023. What keeps me at it is the moment someone uses a thing I made and <Marker className="text-nb-black">their work gets easier</Marker>.
               </p>
               <p>
                 Currently, I'm at {' '}
@@ -37,11 +39,13 @@ const About = () => {
                 >
                   medtigo
                 </a>{' '}
-                a US-based healthcare technology company, building digital products that serve a growing community of healthcare professionals.
+                a US-based healthcare technology company, building digital products that serve a growing community of{' '}
+                <Marker type="underline" color="#F94A14">healthcare professionals</Marker>.
                 {/* My focus is building accessible, inclusive products for end users & developers. */}
               </p>
               <p>
-                When I'm not shipping code, I write about work-life, health, money and the assumptions we rarely check.
+                When I'm not shipping code, I write about work-life, health, money and the assumptions we{' '}
+                <Marker type="circle" color="#0567F2">rarely check</Marker>.
               </p>
               <p className="font-medium text-nb-black">The tech behind the work:</p>
             </div>
@@ -62,23 +66,13 @@ const About = () => {
             </div>
           </div>
 
-          {/* Profile Image */}
+          {/* ID card; on large screens its lanyard hangs from the heading's rule */}
           <div
-            className={`lg:col-span-1 transition-all duration-700 delay-300 ${
+            className={`lg:col-span-1 flex flex-col items-center lg:-mt-[4.6rem] transition-all duration-700 delay-300 ${
               hasIntersected ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
-            <div className="relative inline-block group">
-              <div className="w-64 h-64 border-2 border-nb-black overflow-hidden bg-nb-gray">
-                <img
-                  src="./nishad.png"
-                  alt="Nishad Kindre"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              {/* hard offset shadow block */}
-              <div className="absolute top-3 left-3 w-64 h-64 border-2 border-nb-black bg-nb-yellow -z-10 transition-all duration-200 group-hover:top-4 group-hover:left-4" />
-            </div>
+            <IdCard swing={hasIntersected} />
             {/* <DeskSpot className="mt-10 w-64 h-auto" /> */}
           </div>
         </div>

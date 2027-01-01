@@ -1,5 +1,6 @@
 import React from 'react';
 import SocialLinks from '../ui/SocialLinks';
+import SoundToggle from '../ui/SoundToggle';
 
 const Footer = () => {
   return (
@@ -53,6 +54,7 @@ const Footer = () => {
               Nishad Kindre
             </a>
           </p>
+          <SoundToggle className="mt-4" />
         </div>
       </div>
     </footer>

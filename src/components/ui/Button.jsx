@@ -30,9 +30,12 @@ const Button = ({ children, variant = 'primary', size = 'md', href, onClick, dis
       }
     : onClick;
 
+  const powMark = pow ? { 'data-pow': true } : {};
+
   if (href) {
     return (
       <a
+        {...powMark}
         href={href}
         onClick={handleClick}
         className={classes}
@@ -46,7 +49,7 @@ const Button = ({ children, variant = 'primary', size = 'md', href, onClick, dis
   }
 
   return (
-    <button className={classes} onClick={handleClick} disabled={disabled} {...props}>
+    <button className={classes} onClick={handleClick} disabled={disabled} {...powMark} {...props}>
       {children}
     </button>
   );

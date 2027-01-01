@@ -341,6 +341,73 @@
   mask-image: linear-gradient(to bottom, transparent 30%, #000 65%);
 }
 
+/* ── ID CARD (About section) ─────────────── */
+/* It hangs from its lanyard, so it swings from the top */
+.id-card,
+.id-swing-in {
+  transform-origin: 50% 0;
+}
+
+.id-swing-in {
+  animation: id-swing-in 1.8s ease-out 0.4s;
+}
+
+.id-card:hover {
+  animation: id-swing 1.3s ease-in-out;
+}
+
+@keyframes id-swing-in {
+  0%   { transform: rotate(6deg); }
+  25%  { transform: rotate(-4deg); }
+  50%  { transform: rotate(2.5deg); }
+  75%  { transform: rotate(-1deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes id-swing {
+  20%  { transform: rotate(2.5deg); }
+  45%  { transform: rotate(-2deg); }
+  70%  { transform: rotate(1deg); }
+}
+
+/* Turning it over. Both sides share one grid cell, so the card is as tall as the taller side */
+.id-flip {
+  perspective: 1200px;
+}
+
+.id-flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+
+.id-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.id-face-back,
+.id-flip.is-flipped .id-flip-inner {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .id-swing-in,
+  .id-card:hover {
+    animation: none;
+  }
+
+  .id-flip-inner {
+    transition: none;
+  }
+}
+
+.id-barcode {
+  background: repeating-linear-gradient(90deg, #0D0D0D 0 2px, transparent 2px 4px, #0D0D0D 4px 7px, transparent 7px 9px, #0D0D0D 9px 10px, transparent 10px 13px);
+}
+
 /* ── OUTLINED TEXT UTILITIES ─────────────── */
 .text-outline-ghost {
   -webkit-text-stroke: 1.5px rgba(13, 13, 13, 0.07);

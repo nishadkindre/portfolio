@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
+import ArticleBody from '../components/blog/ArticleBody';
 import ComicNotFound from '../components/common/ComicNotFound';
 import { formatPostDate, getBlogPost, loadBlogBody } from '../utils/blogs';
 import { personalInfo } from '../utils/constants';
@@ -64,12 +65,7 @@ const BlogPost = ({ post }) => {
         {/* width/height reserve the space so the text doesn't jump when the image loads */}
         <img src={post.banner} alt={post.bannerAlt} width="1600" height="900" className="w-full aspect-video object-cover border-2 border-nb-black shadow-brutal-lg bg-nb-gray mb-12" />
 
-        {body.failed ? (
-          <p className="font-mono text-sm text-nb-red">Couldn&apos;t load this article. Please refresh the page.</p>
-        ) : (
-          // The HTML is generated at build time from Markdown files in this repository
-          <div className="prose-brutal min-h-screen" dangerouslySetInnerHTML={{ __html: body.html }} />
-        )}
+        {body.failed ? <p className="font-mono text-sm text-nb-red">Couldn&apos;t load this article. Please refresh the page.</p> : <ArticleBody html={body.html} />}
 
         <footer className="mt-14 pt-6 border-t-2 border-nb-black">
           <BackLink />
